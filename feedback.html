@@ -122,12 +122,13 @@
     </div>
     <form action="https://formsubmit.co/eddyhoueiss@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="New Customer Feedback!" />
-      <input type="hidden" name="_captcha" value="false" />
       <input type="hidden" name="_next" id="next-url" />
+      <input type="hidden" name="_autoresponse"
+        value="Thank you for your feedback! We truly appreciate your input and hope to see you again soon at Grand Hôtel Bois de Boulogne." />
       <input type="hidden" name="rating" id="rating-input" />
       <textarea name="comment" rows="5" placeholder="Your Comments.." required></textarea>
-      <input type="text" name="name" placeholder="Full Name" required />
-      <input type="text" name="contact" placeholder="Phone or Email" required />
+      <input type="text" name="name" placeholder="Full Name" autocomplete="name" required />
+      <input type="email" name="email" placeholder="Email Address" autocomplete="email" required />
       <button type="submit" class="submit-btn">Submit</button>
     </form>
   </div>
