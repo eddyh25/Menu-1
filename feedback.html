@@ -123,7 +123,7 @@
     <form action="https://formsubmit.co/eddyhoueiss@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="New Customer Feedback!" />
       <input type="hidden" name="_captcha" value="false" />
-      <input type="hidden" name="_next" value="https://eddyh25.github.io/Menu-1/thankyou.html" />
+      <input type="hidden" name="_next" id="next-url" />
       <input type="hidden" name="rating" id="rating-input" />
       <textarea name="comment" rows="5" placeholder="Your Comments.." required></textarea>
       <input type="text" name="name" placeholder="Full Name" required />
@@ -133,6 +133,15 @@
   </div>
 
   <script>
+    // Build the "Thank You" redirect URL from the current page so users stay on
+    // whichever domain they submitted from (GitHub Pages, Vercel, custom domain).
+    const nextInput = document.getElementById('next-url');
+    if (nextInput) {
+      const currentPath = window.location.pathname; // e.g. /Menu-1/feedback.html
+      const currentDir = currentPath.substring(0, currentPath.lastIndexOf('/') + 1);
+      nextInput.value = window.location.origin + currentDir + 'thankyou.html';
+    }
+
     const stars = document.querySelectorAll('#star-container span');
     const ratingInput = document.getElementById('rating-input');
     let selectedRating = 0;
