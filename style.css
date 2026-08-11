@@ -97,14 +97,19 @@ body.fade-out {
 
 .hotel-name {
   font-family: 'Playfair Display', serif;
-  font-size: 1.2em;
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
   font-weight: 600;
   margin: 0;
-  padding: 0;
+  padding: 0 6.25rem;
   color: #D6D4A9;
   white-space: nowrap;
   line-height: 1;
-  display: inline-block;
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Brand (logo) anchored to the far right of the card navigation top bar */
@@ -126,7 +131,7 @@ body.fade-out {
 
 /* Brighter + subtle light halo so the burgundy logo stands out on the dark green header */
 .brand-logo {
-  height: 40px;
+  height: 56px;
   width: auto;
   display: block;
   filter: brightness(1.45) drop-shadow(0 0 3px rgba(255, 245, 230, 0.35));
@@ -267,11 +272,12 @@ body.fade-out {
   }
   
   .card-nav-top .hotel-name {
-    font-size: 0.85em;
+    font-size: clamp(1.05rem, 4.5vw, 1.3rem);
+    padding: 0 2.5rem;
   }
   
   .brand-logo {
-    height: 30px;
+    height: 46px;
   }
   
   .card-nav-content {
@@ -302,10 +308,6 @@ body.fade-out {
 }
 
 @media (max-width: 480px) {
-  .hotel-name {
-    font-size: 0.75em;
-  }
-  
   .nav-card-link {
     font-size: 11px;
     padding: 6px 6px 10px;
@@ -358,20 +360,7 @@ body.fade-out {
 }
 
 @media (max-width: 768px) {
-  .sticky-header {
-    height: 50px;
-    padding: 12px 15px;
-  }
-
-  .hotel-name {
-    font-size: 1.1em;
-  }
-
   .footer p {
     font-size: 0.8em;
-  }
-
-  .dropdown-content {
-    min-width: 160px;
   }
 }
