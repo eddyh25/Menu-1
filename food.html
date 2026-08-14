@@ -4,7 +4,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Restaurant Menu</title>
+  <title>Restaurant Menu — Grand Hôtel Bois de Boulogne</title>
+  <meta name="description" content="Restaurant menu of the Grand Hôtel Bois de Boulogne — pastas, pizzas, Lebanese specialities, salads, platters and more." />
+  <link rel="icon" type="image/svg+xml" href="logo_transparent.svg" />
+  <link rel="apple-touch-icon" href="logo_transparent.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta property="og:title" content="Menu — Grand Hôtel Bois de Boulogne" />
+  <meta property="og:description" content="Browse our dishes, beverages and desserts." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="food.html" />
+  <meta property="og:image" content="logo_transparent.png" />
+  <meta name="twitter:card" content="summary" />
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Roboto:wght@400;500&display=swap"
     rel="stylesheet">
@@ -21,39 +31,12 @@
       font-weight: normal;
     }
 
-
-    header {
-      background-color: #2a3b03;
-      padding: 10px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    header button {
-      background-color: #2a3b03;
-      color: #D6D4A9;
-      border: 2px solid #D6D4A9;
-      padding: 8px 16px;
-      font-family: 'Georgia', serif;
-      font-size: 0.9em;
-      cursor: pointer;
-      border-radius: 5px;
-      transition: background-color 0.3s ease;
-      white-space: nowrap;
-    }
-
-    header button:hover {
-      background-color: #384e04;
-    }
-
     .section-tabs {
       display: flex;
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
-      padding: 5px 0;
+      padding: 10px 0;
     }
 
     .section-tabs button {
@@ -180,51 +163,6 @@
       }
     }
 
-    .category {
-      display: none;
-    }
-
-    .category.show {
-      display: block;
-    }
-
-    .section-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding: 10px 0;
-    }
-
-    .section-tabs button {
-      background-color: #2a3b03;
-      border: 3px solid #D6D4A9;
-      color: #D6D4A9;
-      padding: 8px 16px;
-      font-family: 'Georgia', serif;
-      font-size: 0.8em;
-      cursor: pointer;
-      width: 110px;
-      height: 60px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: none;
-      transition: border-color 0.3s ease, color 0.3s ease, background-color 0.3s ease;
-      border-radius: 16px;
-    }
-
-    .section-tabs button.active {
-      background-color: #384e04;
-    }
-
-    .section-tabs button img {
-      width: 24px;
-      height: 24px;
-      margin-bottom: 5px;
-    }
-
     .logo-img {
       max-width: 560px;
       height: 260px;
@@ -232,91 +170,11 @@
       margin: 0 auto;
     }
 
-
     .logo-container {
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 0;
-    }
-
-    .footer {
-      background-color: #2a3b03;
-      color: #D6D4A9;
-      text-align: center;
-      padding: 20px 0;
-      margin-top: 40px;
-    }
-
-    .footer .contact-info {
-      margin-bottom: 20px;
-    }
-
-    .footer .contact-info h3 {
-      color: #D6D4A9;
-      margin-bottom: 10px;
-      font-size: 1.1em;
-    }
-
-    .footer .contact-info p {
-      margin: 5px 0;
-      font-size: 0.9em;
-    }
-
-    .footer .social-links {
-      margin-bottom: 15px;
-    }
-
-    .footer .social-links a {
-      display: inline-block;
-      margin: 0 15px;
-      color: #D6D4A9;
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-
-    .footer .social-links a:hover {
-      color: #ffffff;
-    }
-
-    .footer p {
-      margin: 0;
-      font-size: 0.9em;
-    }
-
-    @media (max-width: 768px) {
-      .footer {
-        padding: 15px 10px;
-      }
-
-      .footer .contact-info {
-        margin-bottom: 15px;
-      }
-
-      .footer .contact-info h3 {
-        font-size: 1em;
-        margin-bottom: 8px;
-      }
-
-      .footer .contact-info p {
-        font-size: 0.8em;
-        line-height: 1.4;
-        margin: 3px 0;
-        word-wrap: break-word;
-        overflow-wrap: break-word;
-      }
-
-      .footer .social-links {
-        margin-bottom: 10px;
-      }
-
-      .footer .social-links a {
-        margin: 0 10px;
-      }
-
-      .footer p {
-        font-size: 0.8em;
-      }
     }
 
     .search-bar {
@@ -385,12 +243,6 @@
 </head>
 
 <body>
-  <header>
-    <button onclick="window.location.href='food.html'">Menu</button>
-    <button onclick="window.location.href='feedback.html'">Feedback</button>
-    <button onclick="window.location.href='about.html'">About</button>
-  </header>
-  <!-- Sticky Header -->
   <!-- Sticky Header - Card Navigation -->
   <div class="sticky-header card-nav-container" id="stickyHeader">
     <nav class="card-nav" id="cardNav">
@@ -403,21 +255,20 @@
       </div>
       <div class="card-nav-content" id="cardNavContent" aria-hidden="true">
         <div class="nav-card">
-          <a href="index.html" class="nav-card-link"><span class="nav-link-label">Home</span><i class="fas fa-home" aria-hidden="true"></i></a>
+          <a href="index.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.home">Home</span><i class="fas fa-home" aria-hidden="true"></i></a>
         </div>
         <div class="nav-card">
-          <a href="food.html" class="nav-card-link"><span class="nav-link-label">Menu</span><i class="fas fa-utensils" aria-hidden="true"></i></a>
+          <a href="food.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.menu">Menu</span><i class="fas fa-utensils" aria-hidden="true"></i></a>
         </div>
         <div class="nav-card">
-          <a href="feedback.html" class="nav-card-link"><span class="nav-link-label">Feedback</span><i class="fas fa-comment-dots" aria-hidden="true"></i></a>
+          <a href="feedback.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.feedback">Feedback</span><i class="fas fa-comment-dots" aria-hidden="true"></i></a>
         </div>
         <div class="nav-card">
-          <a href="about.html" class="nav-card-link"><span class="nav-link-label">About</span><i class="fas fa-info-circle" aria-hidden="true"></i></a>
+          <a href="about.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.about">About</span><i class="fas fa-info-circle" aria-hidden="true"></i></a>
         </div>
       </div>
     </nav>
   </div>
-
 
   <div class="logo-container">
     <img src="logo_transparent.png" alt="Grand Hôtel Logo" class="logo-img" />
@@ -426,45 +277,58 @@
   <div class="section-tabs">
     <button class="active" onclick="scrollToMenu()">
       <img src="https://img.icons8.com/ios-filled/50/ffffff/restaurant.png" alt="Food Icon" />
-      Food
+      <span data-i18n="tabs.food">Food</span>
     </button>
     <button onclick="window.location.href='beverages.html'">
       <img src="https://img.icons8.com/ios-filled/50/ffffff/cocktail.png" alt="Beverages Icon" />
-      Beverages
+      <span data-i18n="tabs.beverages">Beverages</span>
     </button>
     <button onclick="window.location.href='dessert.html'">
       <img src="https://img.icons8.com/ios-filled/50/ffffff/cake.png" alt="Dessert Icon" />
-      Dessert
+      <span data-i18n="tabs.dessert">Dessert</span>
     </button>
   </div>
 
   <div class="filters">
-    <button class="filter-btn active" data-category="all">All</button>
-    <button class="filter-btn" data-category="pâtes">Pâtes</button>
-    <button class="filter-btn" data-category="pizza">Pizza</button>
-    <button class="filter-btn" data-category="horsdoeuvres">Hors-d'oeuvres</button>
-    <button class="filter-btn" data-category="platters">Platters</button>
+    <button class="filter-btn active" data-category="all" data-i18n="filter.all">All</button>
+    <button class="filter-btn" data-category="pâtes" data-i18n="filter.pates">Pâtes</button>
+    <button class="filter-btn" data-category="pizza" data-i18n="filter.pizza">Pizza</button>
+    <button class="filter-btn" data-category="horsdoeuvres" data-i18n="filter.horsdoeuvres">Hors-d'oeuvres</button>
+    <button class="filter-btn" data-category="platters" data-i18n="filter.platters">Platters</button>
   </div>
 
   <div class="search-bar">
     <div class="search-input-wrapper">
-      <input type="text" id="searchInput" placeholder="Search menu items...">
-      <button id="clearSearch" class="clear-btn" title="Clear search">
+      <input type="text" id="searchInput" data-i18n-placeholder="search.placeholder" placeholder="Search menu items...">
+      <button id="clearSearch" class="clear-btn" data-i18n-title="search.clear" title="Clear search">
         <i class="fas fa-times"></i>
       </button>
     </div>
   </div>
 
+  <div class="diet-legend">
+    <i class="fas fa-leaf" aria-hidden="true"></i><span data-i18n="diet.vegetarian">Vegetarian</span>
+  </div>
 
-  <div id="noResultsMessage" class="no-results">No results found</div>
+  <div id="noResultsMessage" class="no-results" data-i18n="search.noResults">No results found</div>
 
   <div class="menu" id="menu"></div>
 
+  <a class="call-waiter" href="tel:+9614295100" data-i18n-title="waiter.call" title="Call the waiter">
+    <i class="fas fa-bell" aria-hidden="true"></i><span data-i18n="waiter.call">Call the waiter</span>
+  </a>
+
+  <div class="lang-switcher" role="group" aria-label="Language">
+    <button type="button" class="lang-btn" data-lang="en" title="English">EN</button>
+    <button type="button" class="lang-btn" data-lang="fr" title="Français">FR</button>
+    <button type="button" class="lang-btn" data-lang="ar" title="العربية">AR</button>
+  </div>
+
   <footer class="footer">
     <div class="contact-info">
-      <h3>Contact Information</h3>
-      <p><strong>Address:</strong> Main Road of Bois de Boulogne, Dhour El Choueir 1204, Mount Lebanon, Lebanon</p>
-      <p><strong>Phone:</strong> +961 4 295 100</p>
+      <h3 data-i18n="footer.contact">Contact Information</h3>
+      <p><strong data-i18n="footer.address">Address:</strong> Main Road of Bois de Boulogne, Dhour El Choueir 1204, Mount Lebanon, Lebanon</p>
+      <p><strong data-i18n="footer.phone">Phone:</strong> +961 4 295 100</p>
     </div>
     <div class="social-links">
       <a href="https://www.facebook.com/hotelboisdeboulogne/?locale=fr_FR" target="_blank"
@@ -482,68 +346,13 @@
         </svg>
       </a>
     </div>
-    <p>&copy; 2025 Grand Hôtel Bois de Boulogne. All rights reserved.</p>
+    <p>&copy; <span class="footer-year">2025</span> Grand Hôtel Bois de Boulogne. <span data-i18n="footer.rights">All rights reserved.</span></p>
   </footer>
 
+  <script src="menu-data.js"></script>
+  <script src="i18n.js"></script>
   <script>
-    const menuItems = [
-      { title: "Spaghetti sauce Tomate fraîche", price: "$10.50", category: "pâtes" },
-      { title: "Spaghetti sauce Bolognaise", price: "$13.50", category: "pâtes" },
-      { title: "Fettuccine Alfredo avec poulet", price: "$15.00", category: "pâtes" },
-      { title: "Fettuccine Alfredo", price: "$13.00", category: "pâtes" },
-      { title: "Penne Arrabiata", price: "$11.00", category: "pâtes" },
-      { title: "Penne Aubergine", price: "$11.50", category: "pâtes" },
-      { title: "Linguines aux crevettes sauce rosée", price: "$16.00", category: "pâtes" },
-      { title: "Pizza Margheritta", price: "$12.00", category: "pizza" },
-      { title: "Pizza Végétarienne", price: "$13.00", category: "pizza" },
-      { title: "Pizza Libanaise", price: "$14.00", category: "pizza" },
-      { title: "Pizza Pepperoni", price: "$15.00", category: "pizza" },
-      { title: "Pizza Soujouk", price: "$15.00", category: "pizza" },
-      { title: "Pizza Banane au chocolat", price: "$12.00", category: "pizza" },
-      { title: "Quiche aux épinards", price: "$11.00", category: "horsdoeuvres" },
-      { title: "Pommes Frites", price: "$4.00", category: "horsdoeuvres" },
-      { title: "Hommos", price: "$5.00", category: "horsdoeuvres" },
-      { title: "Moutabal", price: "$5.00", category: "horsdoeuvres" },
-      { title: "Chicken caesar salade", price: "$13.00", category: "horsdoeuvres" },
-      { title: "Salade Saison", price: "$6.00", category: "horsdoeuvres" },
-      { title: "Salade Tuna", price: "$12.00", category: "horsdoeuvres" },
-      { title: "Salade Ice burg Roquefort", price: "$14.00", category: "horsdoeuvres" },
-      { title: "Tabbouleh", price: "$6.00", category: "horsdoeuvres" },
-      { title: "Fattouche", price: "$6.00", category: "horsdoeuvres" },
-      { title: "Plat de legumes grillées", price: "$10.00", category: "horsdoeuvres" },
-      { title: "Labneh", price: "$3.50", category: "horsdoeuvres" },
-      { title: "Labneh à l'ail", price: "$4.00", category: "horsdoeuvres" },
-      { title: "Halloum grillé", price: "$6.00", category: "horsdoeuvres" },
-      { title: "Spring Rolls (3 pcs)", price: "$8.00", category: "horsdoeuvres" },
-      { title: "Rekakat au fromage (5p)", price: "$6.50", category: "horsdoeuvres" },
-      { title: "Fatayer aux épinards (5p)", price: "$5.50", category: "horsdoeuvres" },
-      { title: "Samboussik (5p)", price: "$5.50", category: "horsdoeuvres" },
-      { title: "Kébbé Krassé (5p)", price: "$6.50", category: "horsdoeuvres" },
-      { title: "Chicorée", price: "$5.00", category: "horsdoeuvres" },
-      { title: "Haricots verts à l'huile d'olive", price: "$5.00", category: "horsdoeuvres" },
-      { title: "Mousakaa", price: "$5.00", category: "horsdoeuvres" },
-      { title: "Feuilles de vigne à l'huile", price: "$5.00", category: "horsdoeuvres" },
-      { title: "Cheese Burger", price: "$15.00", category: "platters" },
-      { title: "Hamburger", price: "$14.00", category: "platters" },
-      { title: "Truffle Burger", price: "$19.00", category: "platters" },
-      { title: "Chicken Burger", price: "$12.00", category: "platters" },
-      { title: "Taouk", price: "$15.00", category: "platters" },
-      { title: "Brochettes de boeuf", price: "$17.00", category: "platters" },
-      { title: "Halloum Sandwich", price: "$12.00", category: "platters" },
-      { title: "Steak Sandwich", price: "$18.00", category: "platters" },
-      { title: "Chicken Sandwich", price: "$15.00", category: "platters" },
-      { title: "Chicken Nuggets", price: "$12.00", category: "platters" },
-      { title: "Soufflé de Pomme de terre", price: "$12.00", category: "platters" },
-      { title: "Gnocchi au four", price: "$15.00", category: "platters" },
-      { title: "Escalope(viande)", price: "$20.00", category: "platters" },
-      { title: "Escalope(Poulet)", price: "$16.00", category: "platters" },
-      { title: "Kellage aux fromage", price: "$10.00", category: "platters" },
-      { title: "Soupe à l'oignon", price: "$10.00", category: "platters" },
-      { title: "Soupe aux lentilles", price: "$10.00", category: "platters" },
-      { title: "Lasagnes", price: "$14.00", category: "platters" },
-      { title: "Plat du jour", price: "", category: "platters" },
-      { title: "1/2 Poulet Grillé", price: "$18.00", category: "platters" }
-    ];
+    const menuItems = window.MENU_DATA.food;
 
     const menuContainer = document.getElementById("menu");
 
@@ -566,7 +375,14 @@
           const div = document.createElement("div");
           div.className = "item";
           div.style.transitionDelay = Math.min(index * 0.03, 0.3) + "s";
-          div.innerHTML = `<div class="item-title">${item.title}<span class="price">${item.price}</span></div>`;
+          const vegIcon = item.veg
+            ? '<i class="fas fa-leaf veg-badge" title="' + I18N.t("diet.vegetarian") + '"></i>'
+            : "";
+          const price = item.price
+            ? '<span class="price">' + item.price + "</span>"
+            : '<span class="price">' + I18N.t("menu.priceOfDay") + "</span>";
+          div.innerHTML =
+            '<div class="item-title"><span class="item-name">' + item.title + "</span>" + vegIcon + price + "</div>";
           menuContainer.appendChild(div);
         });
       animateMenuItems();

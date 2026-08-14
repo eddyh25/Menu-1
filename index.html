@@ -3,59 +3,39 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>Grand Hôtel Bois de Boulogne</title>
+  <title>Grand Hôtel Bois de Boulogne — Digital Menu</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Digital menu of the Grand Hôtel Bois de Boulogne — restaurant, beverages and desserts. Dhour El Choueir, Lebanon." />
+  <link rel="icon" type="image/svg+xml" href="logo_transparent.svg" />
+  <link rel="apple-touch-icon" href="logo_transparent.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta property="og:title" content="Grand Hôtel Bois de Boulogne — Digital Menu" />
+  <meta property="og:description" content="Browse our restaurant menu, beverages and desserts." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="index.html" />
+  <meta property="og:image" content="logo_transparent.png" />
+  <meta name="twitter:card" content="summary" />
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Roboto:wght@400;500&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <style>
-    body {
-      font-family: 'Roboto', sans-serif;
-      line-height: 1.7;
-      margin: 0;
-      padding: 0;
-      color: #333;
-      background-color: #fef7ec;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    .nav-header {
-      background-color: #2a3b03;
-      padding: 5px 10px;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-
-    .nav-header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.2rem, 4vw, 2rem);
-      color: #D6D4A9;
-      margin: 0;
-      display: inline-block;
-      text-overflow: ellipsis;
-      overflow: hidden;
-      max-width: 100%;
-    }
-
     .main-content {
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 40px 20px;
+      padding: 110px 20px 60px;
       text-align: center;
+      min-height: calc(100vh - 200px);
+      box-sizing: border-box;
     }
 
     .logo-container {
-      margin-bottom: 40px;
+      margin-bottom: 30px;
     }
 
     .logo-img {
@@ -63,165 +43,88 @@
       height: auto;
     }
 
-    .navigation-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 30px;
-      width: 100%;
-      max-width: 800px;
+    .welcome-text {
+      font-family: 'Playfair Display', serif;
+      color: #2a3b03;
+      font-size: clamp(1.2rem, 3vw, 1.6rem);
+      margin: 0 0 10px;
     }
 
-    .navigation-buttons button {
+    .welcome-sub {
+      color: #666;
+      margin: 0 0 30px;
+      max-width: 480px;
+      font-size: 1em;
+    }
+
+    .menu-cta {
+      display: inline-block;
       background-color: #2a3b03;
       color: #D6D4A9;
       border: 2px solid #D6D4A9;
-      padding: 8px 16px;
+      padding: 12px 28px;
       font-family: 'Georgia', serif;
-      font-size: 0.9em;
-      cursor: pointer;
-      border-radius: 5px;
-      transition: background-color 0.3s ease;
-      white-space: nowrap;
-      flex: 1;
-      min-width: 120px;
-      max-width: 200px;
-    }
-
-    .navigation-buttons button:hover {
-      background-color: #384e04;
-    }
-
-    .footer {
-      background-color: #2a3b03;
-      color: #D6D4A9;
-      text-align: center;
-      padding: 20px 0;
-    }
-
-    .footer .contact-info {
-      margin-bottom: 20px;
-    }
-
-    .footer .contact-info h3 {
-      color: #D6D4A9;
-      margin-bottom: 10px;
-      font-size: 1.1em;
-    }
-
-    .footer .contact-info p {
-      margin: 5px 0;
-      font-size: 0.9em;
-    }
-
-    .footer .social-links {
-      margin-bottom: 15px;
-    }
-
-    .footer .social-links a {
-      display: inline-block;
-      margin: 0 15px;
-      color: #D6D4A9;
+      font-size: 1em;
       text-decoration: none;
-      transition: color 0.3s ease;
+      border-radius: 50px;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    .footer .social-links a:hover {
+    .menu-cta:hover {
+      background-color: #384e04;
       color: #ffffff;
-    }
-
-    .footer p {
-      margin: 0;
-      font-size: 0.9em;
-    }
-
-    @media (max-width: 768px) {
-      .nav-header {
-        padding: 15px 5px;
-      }
-
-      .navigation-buttons {
-        flex-direction: row;
-        gap: 10px;
-      }
-
-      .navigation-buttons button {
-        width: auto;
-        min-width: 100px;
-        padding: 8px 12px;
-      }
-
-      .footer {
-        padding: 15px 10px;
-      }
-
-      .footer .contact-info {
-        margin-bottom: 15px;
-      }
-
-      .footer .contact-info h3 {
-        font-size: 1em;
-        margin-bottom: 8px;
-      }
-
-      .footer .contact-info p {
-        font-size: 0.8em;
-        line-height: 1.4;
-        margin: 3px 0;
-        word-wrap: break-word;
-        overflow-wrap: break-word;
-      }
-
-      .footer .social-links {
-        margin-bottom: 10px;
-      }
-
-      .footer .social-links a {
-        margin: 0 10px;
-      }
-
-      .footer p {
-        font-size: 0.8em;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .navigation-buttons {
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .navigation-buttons button {
-        width: 80%;
-        max-width: none;
-      }
     }
   </style>
 </head>
 
 <body>
-  <div class="nav-header">
-    <h1>Grand Hôtel Bois de Boulogne</h1>
+  <!-- Sticky Header - Card Navigation (always visible) -->
+  <div class="sticky-header card-nav-container visible" id="stickyHeader" data-always-visible="true">
+    <nav class="card-nav" id="cardNav">
+      <div class="card-nav-top">
+        <div class="hamburger-menu" id="hamburgerMenu" role="button" aria-label="Toggle menu" aria-expanded="false" tabindex="0">
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+        </div>
+        <h1 class="hotel-name">Grand Hôtel Bois de Boulogne</h1> <a href="index.html" class="brand" aria-label="Back to home"><img src="logo_transparent.png" alt="Grand Hôtel Bois de Boulogne logo" class="brand-logo"></a>
+      </div>
+      <div class="card-nav-content" id="cardNavContent" aria-hidden="true">
+        <div class="nav-card">
+          <a href="index.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.home">Home</span><i class="fas fa-home" aria-hidden="true"></i></a>
+        </div>
+        <div class="nav-card">
+          <a href="food.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.menu">Menu</span><i class="fas fa-utensils" aria-hidden="true"></i></a>
+        </div>
+        <div class="nav-card">
+          <a href="feedback.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.feedback">Feedback</span><i class="fas fa-comment-dots" aria-hidden="true"></i></a>
+        </div>
+        <div class="nav-card">
+          <a href="about.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.about">About</span><i class="fas fa-info-circle" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </nav>
   </div>
 
   <div class="main-content">
     <div class="logo-container">
       <img src="logo_transparent.png" alt="Grand Hôtel Bois de Boulogne logo" class="logo-img">
     </div>
+    <h2 class="welcome-text">Grand Hôtel Bois de Boulogne</h2>
+    <p class="welcome-sub">Dhour El Choueir, Mount Lebanon — +961 4 295 100</p>
+    <a class="menu-cta" href="food.html" data-i18n="nav.menu">Menu</a>
+  </div>
 
-    <div class="navigation-buttons">
-      <button onclick="window.location.href='food.html'">Menu</button>
-      <button onclick="window.location.href='feedback.html'">Feedback</button>
-      <button onclick="window.location.href='about.html'">About</button>
-    </div>
+  <div class="lang-switcher" role="group" aria-label="Language">
+    <button type="button" class="lang-btn" data-lang="en" title="English">EN</button>
+    <button type="button" class="lang-btn" data-lang="fr" title="Français">FR</button>
+    <button type="button" class="lang-btn" data-lang="ar" title="العربية">AR</button>
   </div>
 
   <footer class="footer">
     <div class="contact-info">
-      <h3>Contact Information</h3>
-      <p><strong>Address:</strong> Main Road of Bois de Boulogne, Dhour El Choueir 1204, Mount Lebanon, Lebanon</p>
-      <p><strong>Phone:</strong> +961 4 295 100</p>
+      <h3 data-i18n="footer.contact">Contact Information</h3>
+      <p><strong data-i18n="footer.address">Address:</strong> Main Road of Bois de Boulogne, Dhour El Choueir 1204, Mount Lebanon, Lebanon</p>
+      <p><strong data-i18n="footer.phone">Phone:</strong> +961 4 295 100</p>
     </div>
     <div class="social-links">
       <a href="https://www.facebook.com/hotelboisdeboulogne/?locale=fr_FR" target="_blank"
@@ -239,8 +142,11 @@
         </svg>
       </a>
     </div>
-    <p>&copy; 2025 Grand Hôtel Bois de Boulogne. All rights reserved.</p>
+    <p>&copy; <span class="footer-year">2025</span> Grand Hôtel Bois de Boulogne. <span data-i18n="footer.rights">All rights reserved.</span></p>
   </footer>
+
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
 </body>
 
 </html>

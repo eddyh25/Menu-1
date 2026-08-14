@@ -157,6 +157,8 @@ class CardNavigation {
 
   initScrollListener() {
     if (!this.stickyHeader) return;
+    // Pages marked data-always-visible keep the nav pinned open (no scroll toggle)
+    if (this.stickyHeader.dataset.alwaysVisible === "true") return;
 
     let lastScrollTop = 0;
 
@@ -234,4 +236,39 @@ if (typeof gsap !== "undefined") {
   });
 } else {
   console.error("GSAP library not loaded. Card navigation requires GSAP.");
+}
+
+// ---------------------------------------------------------------------------
+// Page-level helpers (all pages load script.js)
+// ---------------------------------------------------------------------------
+
+// Keep the footer copyright year current
+document.querySelectorAll(".footer-year").forEach((el) => {
+  el.textContent = String(new Date().getFullYear());
+});
+
+// Resolve relative og:url / og:image meta tags to absolute URLs so social
+// platforms and messaging apps render correct previews from any domain.
+document
+  .querySelectorAll('meta[property="og:url"], meta[property="og:image"]')
+  .forEach((meta) => {
+    const value = meta.getAttribute("content");
+    if (value && !/^https?:\/\//i.test(value)) {
+      meta.setAttribute(
+        "content",
+        new URL(value, window.location.href).href
+      );
+    }
+  });
+
+// Register the service worker (offline support) when served over http(s)
+if (
+  "serviceWorker" in navigator &&
+  (window.location.protocol === "https:" || window.location.hostname === "localhost")
+) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {
+      /* offline support unavailable - non-fatal */
+    });
+  });
 }

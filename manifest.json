@@ -1,0 +1,26 @@
+{
+  "name": "Grand Hôtel Bois de Boulogne — Digital Menu",
+  "short_name": "Hotel Menu",
+  "description": "Digital menu of the Grand Hôtel Bois de Boulogne restaurant — food, beverages and desserts.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fef7ec",
+  "theme_color": "#2a3b03",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "logo_transparent.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "logo_transparent.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

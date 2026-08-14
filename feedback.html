@@ -4,7 +4,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Feedback</title>
+  <title>Feedback — Grand Hôtel Bois de Boulogne</title>
+  <meta name="description" content="Share your experience at the Grand Hôtel Bois de Boulogne — we appreciate your comments." />
+  <link rel="icon" type="image/svg+xml" href="logo_transparent.svg" />
+  <link rel="apple-touch-icon" href="logo_transparent.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta property="og:title" content="Feedback — Grand Hôtel Bois de Boulogne" />
+  <meta property="og:description" content="Share your experience — we appreciate your comments." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="feedback.html" />
+  <meta property="og:image" content="logo_transparent.png" />
+  <meta name="twitter:card" content="summary" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <style>
     body {
       font-family: 'Georgia', serif;
@@ -14,34 +28,8 @@
       color: #2a3b03;
     }
 
-    header {
-      background-color: #2a3b03;
-      padding: 10px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    header button {
-      background-color: #2a3b03;
-      color: #D6D4A9;
-      border: 2px solid #D6D4A9;
-      padding: 8px 16px;
-      font-family: 'Georgia', serif;
-      font-size: 0.9em;
-      cursor: pointer;
-      border-radius: 5px;
-      transition: background-color 0.3s ease;
-      white-space: nowrap;
-    }
-
-    header button:hover {
-      background-color: #384e04;
-    }
-
     .feedback-container {
-      padding: 40px 20px;
+      padding: 110px 20px 60px;
       max-width: 500px;
       margin: 0 auto;
     }
@@ -125,15 +113,36 @@
 </head>
 
 <body>
-  <header>
-    <button onclick="window.location.href='food.html'">Menu</button>
-    <button onclick="window.location.href='feedback.html'">Feedback</button>
-    <button onclick="window.location.href='about.html'">About</button>
-  </header>
+  <!-- Sticky Header - Card Navigation (always visible) -->
+  <div class="sticky-header card-nav-container visible" id="stickyHeader" data-always-visible="true">
+    <nav class="card-nav" id="cardNav">
+      <div class="card-nav-top">
+        <div class="hamburger-menu" id="hamburgerMenu" role="button" aria-label="Toggle menu" aria-expanded="false" tabindex="0">
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+        </div>
+        <h1 class="hotel-name">Grand Hôtel Bois de Boulogne</h1> <a href="index.html" class="brand" aria-label="Back to home"><img src="logo_transparent.png" alt="Grand Hôtel Bois de Boulogne logo" class="brand-logo"></a>
+      </div>
+      <div class="card-nav-content" id="cardNavContent" aria-hidden="true">
+        <div class="nav-card">
+          <a href="index.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.home">Home</span><i class="fas fa-home" aria-hidden="true"></i></a>
+        </div>
+        <div class="nav-card">
+          <a href="food.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.menu">Menu</span><i class="fas fa-utensils" aria-hidden="true"></i></a>
+        </div>
+        <div class="nav-card">
+          <a href="feedback.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.feedback">Feedback</span><i class="fas fa-comment-dots" aria-hidden="true"></i></a>
+        </div>
+        <div class="nav-card">
+          <a href="about.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.about">About</span><i class="fas fa-info-circle" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </nav>
+  </div>
 
   <div class="feedback-container">
-    <h2>We appreciate your comments</h2>
-    <p>Rate your experience</p>
+    <h2 data-i18n="feedback.title">We appreciate your comments</h2>
+    <p data-i18n="feedback.rate">Rate your experience</p>
     <div class="stars" id="star-container">
       <span data-value="1" aria-label="1 star">&#9733;</span>
       <span data-value="2" aria-label="2 stars">&#9733;</span>
@@ -147,14 +156,42 @@
       <input type="hidden" name="rating" id="rating-input" />
       <!-- Honeypot: hidden from humans, bots fill it in and are silently ignored -->
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <textarea name="comment" rows="5" placeholder="Your Comments.." required></textarea>
-      <input type="text" name="name" placeholder="Full Name" autocomplete="name" required />
-      <input type="email" name="email" placeholder="Email Address" autocomplete="email" required />
-      <button type="submit" class="submit-btn">Submit</button>
+      <textarea name="comment" rows="5" data-i18n-placeholder="feedback.commentPlaceholder" placeholder="Your Comments.." required></textarea>
+      <input type="text" name="name" data-i18n-placeholder="feedback.namePlaceholder" placeholder="Full Name" autocomplete="name" required />
+      <input type="email" name="email" data-i18n-placeholder="feedback.emailPlaceholder" placeholder="Email Address" autocomplete="email" required />
+      <button type="submit" class="submit-btn" data-i18n="feedback.submit">Submit</button>
       <p id="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
 
+  <div class="lang-switcher" role="group" aria-label="Language">
+    <button type="button" class="lang-btn" data-lang="en" title="English">EN</button>
+    <button type="button" class="lang-btn" data-lang="fr" title="Français">FR</button>
+    <button type="button" class="lang-btn" data-lang="ar" title="العربية">AR</button>
+  </div>
+
+  <footer class="footer">
+    <div class="contact-info">
+      <h3 data-i18n="footer.contact">Contact Information</h3>
+      <p><strong data-i18n="footer.address">Address:</strong> Main Road of Bois de Boulogne, Dhour El Choueir 1204, Mount Lebanon, Lebanon</p>
+      <p><strong data-i18n="footer.phone">Phone:</strong> +961 4 295 100</p>
+    </div>
+    <div class="social-links">
+      <a href="https://www.facebook.com/hotelboisdeboulogne/?locale=fr_FR" target="_blank" title="Follow us on Facebook">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+      </a>
+      <a href="https://www.instagram.com/grandhotelboisdeboulogne/?hl=en" target="_blank" title="Follow us on Instagram">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+      </a>
+    </div>
+    <p>&copy; <span class="footer-year">2025</span> Grand Hôtel Bois de Boulogne. <span data-i18n="footer.rights">All rights reserved.</span></p>
+  </footer>
+
+  <script src="i18n.js"></script>
   <script>
     // Build the "Thank You" redirect URL from the current page so users stay on
     // whichever domain they submitted from (GitHub Pages, Vercel, custom domain).
@@ -173,7 +210,7 @@
       if (submitBtn.disabled) return; // prevent double submits
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending...';
+      submitBtn.textContent = I18N.t('feedback.sending');
       formStatus.textContent = '';
       formStatus.classList.remove('success', 'error');
 
@@ -206,23 +243,22 @@
 
         if (submitted) {
           formStatus.classList.add('success');
-          formStatus.textContent = 'Thank you! Redirecting...';
+          formStatus.textContent = I18N.t('feedback.redirecting');
           setTimeout(() => {
             window.location.href = thankyouUrl;
           }, 1200);
         } else {
           formStatus.classList.add('error');
           formStatus.textContent =
-            (result && result.message) ||
-            'Something went wrong. Please try again.';
+            (result && result.message) || I18N.t('feedback.error');
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Submit';
+          submitBtn.textContent = I18N.t('feedback.submit');
         }
       } catch (err) {
         formStatus.classList.add('error');
-        formStatus.textContent = 'Something went wrong. Please try again.';
+        formStatus.textContent = I18N.t('feedback.error');
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit';
+        submitBtn.textContent = I18N.t('feedback.submit');
       }
     });
 
@@ -250,6 +286,7 @@
       });
     }
   </script>
+  <script src="script.js"></script>
 </body>
 
 </html>

@@ -1,9 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dessert Menu</title>
+  <title>Dessert Menu — Grand Hôtel Bois de Boulogne</title>
+  <meta name="description" content="Dessert menu of the Grand Hôtel Bois de Boulogne — cakes, chocolate fondant, ice cream and more." />
+  <link rel="icon" type="image/svg+xml" href="logo_transparent.svg" />
+  <link rel="apple-touch-icon" href="logo_transparent.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta property="og:title" content="Desserts — Grand Hôtel Bois de Boulogne" />
+  <meta property="og:description" content="Cakes, chocolate fondant, ice cream and more." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="dessert.html" />
+  <meta property="og:image" content="logo_transparent.png" />
+  <meta name="twitter:card" content="summary" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
@@ -15,33 +26,6 @@
       margin: 0;
       padding: 0;
       color: #2a3b03;
-    }
-
-
-    header {
-      background-color: #2a3b03;
-      padding: 10px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    header button {
-      background-color: #2a3b03;
-      color: #D6D4A9;
-      border: 2px solid #D6D4A9;
-      padding: 8px 16px;
-      font-family: 'Georgia', serif;
-      font-size: 0.9em;
-      cursor: pointer;
-      border-radius: 5px;
-      transition: background-color 0.3s ease;
-      white-space: nowrap;
-    }
-
-    header button:hover {
-      background-color: #384e04;
     }
 
     .section-tabs {
@@ -83,12 +67,14 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 20px;
-      padding: 20px;
+      padding: 0 20px 40px;
     }
 
     @media (max-width: 768px) {
       .menu {
         grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 0 15px 40px;
       }
     }
 
@@ -148,92 +134,52 @@
       margin: 0 auto;
     }
 
-    .footer {
-      background-color: #2a3b03;
-      color: #D6D4A9;
-      text-align: center;
-      padding: 20px 0;
-      margin-top: 40px;
-    }
-
-    .footer .contact-info {
-      margin-bottom: 20px;
-    }
-
-    .footer .contact-info h3 {
-      color: #D6D4A9;
-      margin-bottom: 10px;
-      font-size: 1.1em;
-    }
-
-    .footer .contact-info p {
-      margin: 5px 0;
-      font-size: 0.9em;
-    }
-
-    .footer .social-links {
-      margin-bottom: 15px;
-    }
-
-    .footer .social-links a {
-      display: inline-block;
-      margin: 0 15px;
-      color: #D6D4A9;
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-
-    .footer .social-links a:hover {
-      color: #ffffff;
-    }
-
-    .footer p {
-      margin: 0;
-      font-size: 0.9em;
-    }
-
-    @media (max-width: 768px) {
-      .footer {
-        padding: 15px 10px;
-      }
-
-      .footer .contact-info {
-        margin-bottom: 15px;
-      }
-
-      .footer .contact-info h3 {
-        font-size: 1em;
-      }
-
-      .footer .contact-info p {
-        font-size: 0.8em;
-      }
-
-      .footer .social-links a {
-        margin: 0 10px;
-      }
-    }
-
     .search-bar {
       display: flex;
       justify-content: center;
       margin: 10px 0;
     }
 
-    .search-bar input {
+    .search-input-wrapper {
+      position: relative;
       width: 80%;
       max-width: 400px;
-      padding: 10px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 10px 40px 10px 15px;
       border: 2px solid #2a3b03;
       border-radius: 25px;
       font-size: 1em;
       font-family: 'Georgia', serif;
       outline: none;
       transition: border-color 0.3s ease;
+      box-sizing: border-box;
     }
 
     .search-bar input:focus {
       border-color: #384e04;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #2a3b03;
+      cursor: pointer;
+      font-size: 1.1em;
+      display: none;
+      padding: 5px;
+      line-height: 1;
+      transition: color 0.3s ease;
+    }
+
+    .clear-btn:hover {
+      color: #b71a1a;
     }
 
     .no-results {
@@ -250,16 +196,10 @@
         font-size: 1.1em;
       }
     }
-
-</style>
+  </style>
 </head>
+
 <body>
-  <header>
-    <button onclick="window.location.href='food.html'">Menu</button>
-    <button onclick="window.location.href='feedback.html'">Feedback</button>
-    <button onclick="window.location.href='about.html'">About</button>
-  </header>
-  <!-- Sticky Header -->
   <!-- Sticky Header - Card Navigation -->
   <div class="sticky-header card-nav-container" id="stickyHeader">
     <nav class="card-nav" id="cardNav">
@@ -272,16 +212,16 @@
       </div>
       <div class="card-nav-content" id="cardNavContent" aria-hidden="true">
         <div class="nav-card">
-          <a href="index.html" class="nav-card-link"><span class="nav-link-label">Home</span><i class="fas fa-home" aria-hidden="true"></i></a>
+          <a href="index.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.home">Home</span><i class="fas fa-home" aria-hidden="true"></i></a>
         </div>
         <div class="nav-card">
-          <a href="food.html" class="nav-card-link"><span class="nav-link-label">Menu</span><i class="fas fa-utensils" aria-hidden="true"></i></a>
+          <a href="food.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.menu">Menu</span><i class="fas fa-utensils" aria-hidden="true"></i></a>
         </div>
         <div class="nav-card">
-          <a href="feedback.html" class="nav-card-link"><span class="nav-link-label">Feedback</span><i class="fas fa-comment-dots" aria-hidden="true"></i></a>
+          <a href="feedback.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.feedback">Feedback</span><i class="fas fa-comment-dots" aria-hidden="true"></i></a>
         </div>
         <div class="nav-card">
-          <a href="about.html" class="nav-card-link"><span class="nav-link-label">About</span><i class="fas fa-info-circle" aria-hidden="true"></i></a>
+          <a href="about.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.about">About</span><i class="fas fa-info-circle" aria-hidden="true"></i></a>
         </div>
       </div>
     </nav>
@@ -294,35 +234,50 @@
   <div class="section-tabs">
     <button onclick="window.location.href='food.html'">
       <img src="https://img.icons8.com/ios-filled/50/ffffff/restaurant.png" alt="Food Icon" />
-      Food
+      <span data-i18n="tabs.food">Food</span>
     </button>
     <button onclick="window.location.href='beverages.html'">
       <img src="https://img.icons8.com/ios-filled/50/ffffff/cocktail.png" alt="Beverages Icon" />
-      Beverages
+      <span data-i18n="tabs.beverages">Beverages</span>
     </button>
-    <button class="active">
+    <button class="active" onclick="window.location.href='dessert.html'">
       <img src="https://img.icons8.com/ios-filled/50/ffffff/cake.png" alt="Dessert Icon" />
-      Dessert
+      <span data-i18n="tabs.dessert">Dessert</span>
     </button>
   </div>
-
 
   <div class="search-bar">
-    <input type="text" id="searchInput" placeholder="Search menu items...">
+    <div class="search-input-wrapper">
+      <input type="text" id="searchInput" data-i18n-placeholder="search.placeholder" placeholder="Search menu items...">
+      <button id="clearSearch" class="clear-btn" data-i18n-title="search.clear" title="Clear search">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
   </div>
 
+  <div class="diet-legend">
+    <i class="fas fa-leaf" aria-hidden="true"></i><span data-i18n="diet.vegetarian">Vegetarian</span>
+  </div>
 
-  <div id="noResultsMessage" class="no-results">No results found</div>
+  <div id="noResultsMessage" class="no-results" data-i18n="search.noResults">No results found</div>
 
-  <div class="menu" id="menu">
-    <!-- Dessert items will be inserted here by JavaScript -->
+  <div class="menu" id="menu"></div>
+
+  <a class="call-waiter" href="tel:+9614295100" data-i18n-title="waiter.call" title="Call the waiter">
+    <i class="fas fa-bell" aria-hidden="true"></i><span data-i18n="waiter.call">Call the waiter</span>
+  </a>
+
+  <div class="lang-switcher" role="group" aria-label="Language">
+    <button type="button" class="lang-btn" data-lang="en" title="English">EN</button>
+    <button type="button" class="lang-btn" data-lang="fr" title="Français">FR</button>
+    <button type="button" class="lang-btn" data-lang="ar" title="العربية">AR</button>
   </div>
 
   <footer class="footer">
     <div class="contact-info">
-      <h3>Contact Information</h3>
-      <p><strong>Address:</strong> Main Road of Bois de Boulogne, Dhour El Choueir 1204, Mount Lebanon, Lebanon</p>
-      <p><strong>Phone:</strong> +961 4 295 100</p>
+      <h3 data-i18n="footer.contact">Contact Information</h3>
+      <p><strong data-i18n="footer.address">Address:</strong> Main Road of Bois de Boulogne, Dhour El Choueir 1204, Mount Lebanon, Lebanon</p>
+      <p><strong data-i18n="footer.phone">Phone:</strong> +961 4 295 100</p>
     </div>
     <div class="social-links">
       <a href="https://www.facebook.com/hotelboisdeboulogne/?locale=fr_FR" target="_blank" title="Follow us on Facebook">
@@ -336,20 +291,13 @@
         </svg>
       </a>
     </div>
-    <p>&copy; 2025 Grand Hôtel Bois de Boulogne. All rights reserved.</p>
+    <p>&copy; <span class="footer-year">2025</span> Grand Hôtel Bois de Boulogne. <span data-i18n="footer.rights">All rights reserved.</span></p>
   </footer>
 
+  <script src="menu-data.js"></script>
+  <script src="i18n.js"></script>
   <script>
-    const menuItems = [
-      { title: "Pain perdu (2prs)", price: "$12.00", category: "dessert" },
-      { title: "Brownies", price: "$8.00", category: "dessert" },
-      { title: "Fondant au chocolat", price: "$10.00", category: "dessert" },
-      { title: "Tarte aux citron", price: "$7.00", category: "dessert" },
-      { title: "Cake (Vanille - Chocolat)", price: "$5.00", category: "dessert" },
-      { title: "Cheese cake glace", price: "$10.00", category: "dessert" },
-      { title: "Lazy cake", price: "$6.00", category: "dessert" },
-      { title: "Boule de glace", price: "$1.50", category: "dessert" }
-    ];
+    const menuItems = window.MENU_DATA.dessert;
 
     const menuContainer = document.getElementById("menu");
 
@@ -370,9 +318,11 @@
         const div = document.createElement("div");
         div.className = "item";
         div.style.transitionDelay = Math.min(index * 0.03, 0.3) + "s";
-        div.innerHTML = `
-          <div class="item-title">${item.title}<span class="price">${item.price}</span></div>
-        `;
+        const vegIcon = item.veg
+          ? '<i class="fas fa-leaf veg-badge" title="' + I18N.t("diet.vegetarian") + '"></i>'
+          : "";
+        div.innerHTML =
+          '<div class="item-title"><span class="item-name">' + item.title + "</span>" + vegIcon + '<span class="price">' + item.price + "</span></div>";
         menuContainer.appendChild(div);
       });
       animateMenuItems();
@@ -380,8 +330,15 @@
 
     renderMenu();
 
-    document.getElementById("searchInput").addEventListener("input", function() {
+    const searchInput = document.getElementById("searchInput");
+    const clearSearch = document.getElementById("clearSearch");
+
+    searchInput.addEventListener("input", function () {
       const query = this.value.toLowerCase();
+
+      // Update clear button visibility
+      clearSearch.style.display = query ? "block" : "none";
+
       let found = false;
       document.querySelectorAll("#menu .item").forEach(item => {
         const title = item.querySelector(".item-title").innerText.toLowerCase();
@@ -392,7 +349,17 @@
       document.getElementById("noResultsMessage").style.display = found ? "none" : "block";
     });
 
+    clearSearch.addEventListener("click", function () {
+      searchInput.value = "";
+      clearSearch.style.display = "none";
+      searchInput.focus();
+
+      // Trigger search update
+      searchInput.dispatchEvent(new Event('input'));
+    });
+
   </script>
   <script src="script.js"></script>
 </body>
+
 </html>

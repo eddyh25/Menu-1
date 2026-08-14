@@ -1,9 +1,19 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <title>About Grand Hôtel Bois de Boulogne</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About the Grand Hôtel Bois de Boulogne — a family-run mountain hotel in Dhour El Choueir, Lebanon." />
+  <link rel="icon" type="image/svg+xml" href="logo_transparent.svg" />
+  <link rel="apple-touch-icon" href="logo_transparent.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta property="og:title" content="About — Grand Hôtel Bois de Boulogne" />
+  <meta property="og:description" content="A family-run mountain hotel in Dhour El Choueir, Lebanon." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="about.html" />
+  <meta property="og:image" content="logo_transparent.png" />
+  <meta name="twitter:card" content="summary" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
@@ -17,32 +27,6 @@
       color: #333;
       background-color: #fef7ec;
     }
-
-    /* Original Navigation */
-    .nav-header {
-      background-color: #2a3b03;
-      padding: 10px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .nav-header button {
-      background-color: #2a3b03;
-      color: #D6D4A9;
-      border: 2px solid #D6D4A9;
-      padding: 8px 16px; /* Original size */
-      font-family: 'Georgia', serif;
-      font-size: 0.9em;
-      cursor: pointer;
-      border-radius: 5px;
-      transition: background-color 0.3s ease;
-      white-space: nowrap;
-    }
-    .nav-header button:hover {
-      background-color: #384e04;
-    }
-
 
     /* Header */
     header {
@@ -166,50 +150,8 @@
       opacity: 0.2;
     }
 
-    /* Footer */
-    .footer {
-      background-color: #2a3b03;
-      color: #D6D4A9;
-      text-align: center;
-      padding: 20px 0;
-      margin-top: 40px;
-    }
-    .footer .contact-info {
-      margin-bottom: 20px;
-    }
-    .footer .contact-info h3 {
-      color: #D6D4A9;
-      margin-bottom: 10px;
-      font-size: 1.1em;
-    }
-    .footer .contact-info p {
-      margin: 5px 0;
-      font-size: 0.9em;
-    }
-    .footer .social-links {
-      margin-bottom: 15px;
-    }
-    .footer .social-links a {
-      display: inline-block;
-      margin: 0 15px;
-      color: #D6D4A9;
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-    .footer .social-links a:hover {
-      color: #ffffff;
-    }
-    .footer p {
-      margin: 0;
-      font-size: 0.9em;
-    }
-
     /* Mobile adjustments */
     @media (max-width: 768px) {
-      .sticky-header {
-        height: 50px;
-        padding: 12px 15px;
-      }
       .hotel-name {
         font-size: 1.1em;
       }
@@ -222,20 +164,10 @@
       .footer p {
         font-size: 0.8em;
       }
-      .dropdown-content {
-        min-width: 160px;
-      }
     }
   </style>
 </head>
 <body>
-  <!-- Original Navigation -->
-  <div class="nav-header">
-    <button onclick="window.location.href='food.html'">Menu</button>
-    <button onclick="window.location.href='feedback.html'">Feedback</button>
-    <button onclick="window.location.href='about.html'">About</button>
-  </div>
-
   <!-- Sticky Header - Card Navigation -->
   <div class="sticky-header card-nav-container" id="stickyHeader">
     <nav class="card-nav" id="cardNav">
@@ -248,16 +180,16 @@
       </div>
       <div class="card-nav-content" id="cardNavContent" aria-hidden="true">
         <div class="nav-card">
-          <a href="index.html" class="nav-card-link"><span class="nav-link-label">Home</span><i class="fas fa-home" aria-hidden="true"></i></a>
+          <a href="index.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.home">Home</span><i class="fas fa-home" aria-hidden="true"></i></a>
         </div>
         <div class="nav-card">
-          <a href="food.html" class="nav-card-link"><span class="nav-link-label">Menu</span><i class="fas fa-utensils" aria-hidden="true"></i></a>
+          <a href="food.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.menu">Menu</span><i class="fas fa-utensils" aria-hidden="true"></i></a>
         </div>
         <div class="nav-card">
-          <a href="feedback.html" class="nav-card-link"><span class="nav-link-label">Feedback</span><i class="fas fa-comment-dots" aria-hidden="true"></i></a>
+          <a href="feedback.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.feedback">Feedback</span><i class="fas fa-comment-dots" aria-hidden="true"></i></a>
         </div>
         <div class="nav-card">
-          <a href="about.html" class="nav-card-link"><span class="nav-link-label">About</span><i class="fas fa-info-circle" aria-hidden="true"></i></a>
+          <a href="about.html" class="nav-card-link"><span class="nav-link-label" data-i18n="nav.about">About</span><i class="fas fa-info-circle" aria-hidden="true"></i></a>
         </div>
       </div>
     </nav>
@@ -266,68 +198,68 @@
   <div class="main-content">
     <header>
       <img src="logo_transparent.png" alt="Grand Hôtel Bois de Boulogne logo">
-      <h1>About Grand Hôtel Bois de Boulogne</h1>
+      <h1 data-i18n="about.title">About Grand Hôtel Bois de Boulogne</h1>
     </header>
 
     <section class="scroll-stack-card">
-      <h2>Welcome</h2>
-      <p>
-        Nestled in pine-forested grounds of around 24,000 m² in Dhour El Choueir at approximately 1,200 m elevation, 
-        <strong>Grand Hôtel Bois de Boulogne</strong> offers a peaceful mountain escape just 30–40 km from Beirut and the international airport. 
+      <h2 data-i18n="about.welcome">Welcome</h2>
+      <p data-i18n-html="about.welcomeBody">
+        Nestled in pine-forested grounds of around 24,000 m² in Dhour El Choueir at approximately 1,200 m elevation,
+        <strong>Grand Hôtel Bois de Boulogne</strong> offers a peaceful mountain escape just 30–40 km from Beirut and the international airport.
         Conveniently located between Beirut and the Bekaa Valley, it is only 8 km from Zaarour ski slopes.
       </p>
     </section>
 
     <section class="scroll-stack-card">
-      <h2>History & Character</h2>
-      <p>
-        Established in the 1930s and later renovated, the hotel blends classic elegance with modern comfort. 
+      <h2 data-i18n="about.history">History &amp; Character</h2>
+      <p data-i18n="about.historyBody">
+        Established in the 1930s and later renovated, the hotel blends classic elegance with modern comfort.
         With its rustic charm, spacious rooms, and refined ambiance, it provides the perfect retreat for both leisure and business travelers.
       </p>
     </section>
 
     <section class="scroll-stack-card">
-      <h2 id="guest-rooms-title">Guest Rooms & Accommodation</h2>
-      <p>
-        The hotel features 78–100 guest rooms and 12 suites/apartments, some with separate living spaces or kitchens—ideal for families or long stays. 
+      <h2 id="guest-rooms-title" data-i18n="about.rooms">Guest Rooms &amp; Accommodation</h2>
+      <p data-i18n="about.roomsBody">
+        The hotel features 78–100 guest rooms and 12 suites/apartments, some with separate living spaces or kitchens—ideal for families or long stays.
         Guests particularly appreciate the quiet atmosphere, spacious rooms, and comfortable beds.
       </p>
     </section>
 
     <section class="scroll-stack-card stack-scroll">
-      <h2>Amenities & Facilities</h2>
+      <h2 data-i18n="about.amenities">Amenities &amp; Facilities</h2>
       <div class="amenities-grid">
-        <div class="amenity"><i class="fas fa-wifi"></i> Free Wi-Fi throughout the property</div>
-        <div class="amenity"><i class="fas fa-concierge-bell"></i> 24-hour reception & concierge service</div>
-        <div class="amenity"><i class="fas fa-utensils"></i> On-site restaurant & Sunday brunch</div>
-        <div class="amenity"><i class="fas fa-glass-martini-alt"></i> Cozy bar/lounge with fireplace</div>
-        <div class="amenity"><i class="fas fa-child"></i> Children's playground (ages 3–10)</div>
-        <div class="amenity"><i class="fas fa-briefcase"></i> Business centre & meeting room</div>
-        <div class="amenity"><i class="fas fa-parking"></i> Private parking & airport shuttle (surcharge)</div>
-        <div class="amenity"><i class="fas fa-soap"></i> Laundry & daily housekeeping</div>
-        <div class="amenity"><i class="fas fa-snowflake"></i> Heating and air conditioning</div>
-        <div class="amenity"><i class="fas fa-tree"></i> Terrace, garden & communal lounge</div>
+        <div class="amenity"><i class="fas fa-wifi"></i><span data-i18n="about.amenity.wifi">Free Wi-Fi throughout the property</span></div>
+        <div class="amenity"><i class="fas fa-concierge-bell"></i><span data-i18n="about.amenity.concierge">24-hour reception &amp; concierge service</span></div>
+        <div class="amenity"><i class="fas fa-utensils"></i><span data-i18n="about.amenity.restaurant">On-site restaurant &amp; Sunday brunch</span></div>
+        <div class="amenity"><i class="fas fa-glass-martini-alt"></i><span data-i18n="about.amenity.bar">Cozy bar/lounge with fireplace</span></div>
+        <div class="amenity"><i class="fas fa-child"></i><span data-i18n="about.amenity.playground">Children's playground (ages 3–10)</span></div>
+        <div class="amenity"><i class="fas fa-briefcase"></i><span data-i18n="about.amenity.business">Business centre &amp; meeting room</span></div>
+        <div class="amenity"><i class="fas fa-parking"></i><span data-i18n="about.amenity.parking">Private parking &amp; airport shuttle (surcharge)</span></div>
+        <div class="amenity"><i class="fas fa-soap"></i><span data-i18n="about.amenity.laundry">Laundry &amp; daily housekeeping</span></div>
+        <div class="amenity"><i class="fas fa-snowflake"></i><span data-i18n="about.amenity.climate">Heating and air conditioning</span></div>
+        <div class="amenity"><i class="fas fa-tree"></i><span data-i18n="about.amenity.terrace">Terrace, garden &amp; communal lounge</span></div>
       </div>
-      <p>
+      <p data-i18n="about.amenitiesNote">
         Perfect for families, business travelers, and events in a serene natural setting.
       </p>
     </section>
 
     <section class="scroll-stack-card stack-scroll" id="guest-experience">
-      <h2>Guest Experience</h2>
-      <div class="testimonial">
+      <h2 data-i18n="about.experience">Guest Experience</h2>
+      <div class="testimonial" data-i18n-html="about.testimonial1">
         "This is an excellent hotel with great value for money! Absolutely beautiful lobby… staff are extremely nice… a family business where you feel you belong."<br>
         — Tripadvisor, February 2024
       </div>
-      <div class="testimonial">
+      <div class="testimonial" data-i18n-html="about.testimonial2">
         "What is special… is its traditional charm. Breakfast is included, new playground for kids, and wonderful walks in the nearby woods."<br>
         — Tripadvisor guest, 2016
       </div>
     </section>
 
     <section class="scroll-stack-card">
-      <h2>Location & Contact</h2>
-      <p>
+      <h2 data-i18n="about.location">Location &amp; Contact</h2>
+      <p data-i18n-html="about.locationBody">
         <strong>Address:</strong> Main Road of Bois de Boulogne, Dhour El Choueir 1204, Mount Lebanon, Lebanon<br>
         <strong>Phone:</strong> +961 4 295 100<br>
         The hotel overlooks peaceful pine forests in the scenic Bois de Boulogne area—ideal for a relaxing escape.
@@ -336,11 +268,17 @@
     <div class="scroll-stack-end"></div>
   </div>
 
+  <div class="lang-switcher" role="group" aria-label="Language">
+    <button type="button" class="lang-btn" data-lang="en" title="English">EN</button>
+    <button type="button" class="lang-btn" data-lang="fr" title="Français">FR</button>
+    <button type="button" class="lang-btn" data-lang="ar" title="العربية">AR</button>
+  </div>
+
   <footer class="footer">
     <div class="contact-info">
-      <h3>Contact Information</h3>
-      <p><strong>Address:</strong> Main Road of Bois de Boulogne, Dhour El Choueir 1204, Mount Lebanon, Lebanon</p>
-      <p><strong>Phone:</strong> +961 4 295 100</p>
+      <h3 data-i18n="footer.contact">Contact Information</h3>
+      <p><strong data-i18n="footer.address">Address:</strong> Main Road of Bois de Boulogne, Dhour El Choueir 1204, Mount Lebanon, Lebanon</p>
+      <p><strong data-i18n="footer.phone">Phone:</strong> +961 4 295 100</p>
     </div>
     <div class="social-links">
       <a href="https://www.facebook.com/hotelboisdeboulogne/?locale=fr_FR" target="_blank" title="Follow us on Facebook">
@@ -354,7 +292,7 @@
         </svg>
       </a>
     </div>
-    <p>&copy; 2025 Grand Hôtel Bois de Boulogne. All rights reserved.</p>
+    <p>&copy; <span class="footer-year">2025</span> Grand Hôtel Bois de Boulogne. <span data-i18n="footer.rights">All rights reserved.</span></p>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
@@ -539,9 +477,17 @@
       updateScrollStack();
     });
 
+    // When the language changes, section heights change, so re-measure
+    // the stack positions before drawing the next frame.
+    document.addEventListener('langchange', function() {
+      requestAnimationFrame(function() {
+        initStacks();
+        updateScrollStack();
+      });
+    });
+
   </script>
+  <script src="i18n.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
-
-
